@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本周还剩 - Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">家庭账本</p>
+            <h1>本周还剩</h1>
+          </div>
+          <button class="icon-button" id="shareButton" type="button" aria-label="复制分享链接" title="复制分享链接">
+            <span aria-hidden="true">↗</span>
+          </button>
+        </header>
+
+        <section class="status-panel" id="statusPanel">
+          <div>
+            <p class="status-label" id="statusLabel">今日盈余</p>
+            <p class="status-value" id="statusValue">¥0</p>
+          </div>
+          <div class="budget-meta">
+            <span id="dailyBudgetLabel">预算 ¥100</span>
+            <span id="spentLabel">已花 ¥0</span>
+          </div>
+        </section>
+
+        <section class="quick-entry" aria-label="快速记账">
+          <label class="amount-label" for="amountInput">金额</label>
+          <div class="amount-row">
+            <span>¥</span>
+            <input id="amountInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+          </div>
+          <div class="category-grid" id="categoryGrid"></div>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </section>
+
+        <nav class="tabbar" aria-label="页面切换">
+          <button class="tab active" type="button" data-view="home">记一笔</button>
+          <button class="tab" type="button" data-view="ledger">账本</button>
+          <button class="tab" type="button" data-view="settlement">结算</button>
+          <button class="tab" type="button" data-view="settings">设置</button>
+        </nav>
+
+        <section class="view active" id="homeView">
+          <div class="section-heading">
+            <h2>最近记录</h2>
+            <button class="text-button" id="seedButton" type="button">填充示例</button>
+          </div>
+          <div class="record-list" id="recentList"></div>
+        </section>
+
+        <section class="view" id="ledgerView">
+          <div class="section-heading">
+            <h2 id="ledgerTitle">本周记录</h2>
+            <button class="text-button danger" id="clearButton" type="button">清空</button>
+          </div>
+          <div class="record-list" id="ledgerList"></div>
+        </section>
+
+        <section class="view" id="settlementView">
+          <div class="settlement-card">
+            <p class="eyebrow" id="cycleName">本周结算</p>
+            <h2 id="cycleRange">-</h2>
+            <div class="metric-grid">
+              <div>
+                <span>周期预算</span>
+                <strong id="cycleBudget">¥0</strong>
+              </div>
+              <div>
+                <span>实际支出</span>
+                <strong id="cycleSpent">¥0</strong>
+              </div>
+              <div class="wide" id="cycleBalanceBox">
+                <span id="cycleBalanceLabel">本周盈余</span>
+                <strong id="cycleBalance">¥0</strong>
+              </div>
+            </div>
+          </div>
+          <div class="section-heading">
+            <h2>可选奖励</h2>
+            <span class="quiet" id="rewardHint"></span>
+          </div>
+          <div class="reward-list" id="rewardList"></div>
+        </section>
+
+        <section class="view" id="settingsView">
+          <form class="settings-form" id="settingsForm">
+            <label>
+              <span>我的昵称</span>
+              <input id="nicknameInput" maxlength="12" type="text" />
+            </label>
+            <label>
+              <span>每日预算</span>
+              <input id="budgetInput" min="1" step="1" type="number" />
+            </label>
+            <label>
+              <span>结算周期</span>
+              <select id="cycleInput">
+                <option value="day">每日</option>
+                <option value="week">每周</option>
+                <option value="month">每月</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">保存设置</button>
+          </form>
+
+          <div class="section-heading rewards-heading">
+            <h2>奖励设置</h2>
+            <button class="text-button" id="addRewardButton" type="button">新增</button>
+          </div>
+          <div class="reward-editor" id="rewardEditor"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="recordTemplate">
+      <article class="record-item">
+        <div>
+          <strong class="record-category"></strong>
+          <span class="record-meta"></span>
+        </div>
+        <div class="record-actions">
+          <strong class="record-amount"></strong>
+          <button class="delete-button" type="button" aria-label="删除记录" title="删除记录">×</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="rewardTemplate">
+      <article class="reward-item">
+        <div>
+          <strong class="reward-name"></strong>
+          <span class="reward-amount"></span>
+        </div>
+        <span class="reward-state"></span>
+      </article>
+    </template>
+
+    <template id="rewardEditTemplate">
+      <article class="reward-edit-item">
+        <input class="reward-edit-name" maxlength="20" type="text" />
+        <input class="reward-edit-amount" min="1" step="1" type="number" />
+        <button class="delete-button" type="button" aria-label="删除奖励" title="删除奖励">×</button>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
